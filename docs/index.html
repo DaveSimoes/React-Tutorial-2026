@@ -236,6 +236,37 @@ export default async function CourseList() {
   const courses = await db.course.findMany();
   return &lt;CourseGrid initialCourses={courses} /&gt;; // client component
 }</code></pre>
+
+        <h3>Keep a draft with &lt;Activity&gt; (React 19.2+)</h3>
+        <p>Suppose a learner wants to hide their notes while reading a lesson.
+          Removing a textarea from the page discards the text the learner typed into it.
+          With <code>&lt;Activity&gt;</code>, you can hide the editor and keep its contents.</p>
+<pre><code>'use client';
+
+import { Activity, useState } from 'react';
+
+export default function LessonNotes() {
+  const [open, setOpen] = useState(true);
+
+  return (
+    &lt;&gt;
+      &lt;button type="button" aria-expanded={open}
+        onClick={() =&gt; setOpen(value =&gt; !value)}&gt;
+        {open ? 'Hide notes' : 'Show notes'}
+      &lt;/button&gt;
+      &lt;Activity mode={open ? 'visible' : 'hidden'}&gt;
+        &lt;textarea aria-label="Lesson notes" /&gt;
+      &lt;/Activity&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        <p><strong>Try it.</strong> Type a sentence, hide the notes, then show them again.
+          The sentence is still there. Replace the entire Activity block with
+          <code>{open &amp;&amp; &lt;textarea aria-label="Lesson notes" /&gt;}</code> and repeat.
+          This time React creates a fresh textarea when you reopen the editor.</p>
+        <p>When <a href="https://react.dev/reference/react/Activity">Activity</a> hides a subtree,
+          React preserves its state and runs Effect cleanup functions. It runs the Effects
+          again when the subtree becomes visible. Reloading the page still clears this draft.</p>
       </section>
 
       <section id="deployment">
