@@ -177,3 +177,5 @@ You are free to use, modify, and distribute the project according to the license
 ---
 
 **Built for developers who want to go beyond learning React and start building with it.**
+
+🌎 **Languages:** [English](README.md) | [Português (Brasil)](README.pt-BR.md)
